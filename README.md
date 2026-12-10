@@ -37,6 +37,9 @@
 - ¿Cuántas unidades se vendieron de cada producto?: El más vendido fue la Memoria RAM DDR4/DDR5 (16GB), con 3 unidades (no toma en cuenta pedidos cancelados).
 - ¿Cuánto se facturó en total, sin contar los pedidos cancelados?: Se han facturado S/11520.00 en total (no toma en cuenta pedidos cancelados).
 - ¿Qué líneas se vendieron con descuento sobre el precio de catálogo?: Una: en el pedido N.° 1, el Kit de Limpieza de Pantalla bajó de S/ 25.00 a S/ 20.00 (20 % de descuento).
+- ¿Qué tamaño tiene cada pedido?: Grande desde S/5000.00, Mediano desde S/500.00 y Pequeño por debajo. Los pedidos N°2 y N°4 son grandes, el N°1 mediano y el N°5 pequeño (no toma en cuenta pedidos cancelados).
+- ¿Cuántos pedidos hay de cada tamaño?: 2 grandes, 1 mediano y 1 pequeño (no toma en cuenta pedidos cancelados).
+- ¿Cuánto se vendió cada mes?: El mejor mes fue junio, con S/5570.00; mayo tuvo S/5400.00 en 2 pedidos y agosto S/550.00 (no toma en cuenta pedidos cancelados).
 
 ## Limitaciones y mejoras futuras
 

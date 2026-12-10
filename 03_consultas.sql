@@ -45,3 +45,46 @@ FROM Producto pr
 INNER JOIN DetallePedido dp ON pr.IdProducto = dp.IdProducto
 WHERE pr.PrecioUnitario > dp.PrecioUnitario
 ORDER BY pr.IdProducto;
+
+--¿qué tamaño tiene cada pedido? (sin cancelados)
+SELECT dp.IdPedido, SUM(dp.Cantidad*dp.PrecioUnitario) AS Total,
+       CASE
+	       WHEN SUM(dp.Cantidad*dp.PrecioUnitario) >= 5000 THEN 'Grande'
+	       WHEN SUM(dp.Cantidad*dp.PrecioUnitario) >=500 THEN 'Mediano'
+	       ELSE 'Pequeño'
+	   END AS Etiqueta
+FROM DetallePedido dp
+INNER JOIN Pedido p ON dp.IdPedido = p.IdPedido
+WHERE p.Estado <> 'Cancelado'
+GROUP BY dp.IdPedido
+ORDER BY IdPedido;
+
+--¿cuántos pedidos hay de cada tamaño? (sin cancelados)
+WITH PedidosPorTamaño AS (
+     SELECT dp.IdPedido, SUM(dp.Cantidad*dp.PrecioUnitario) AS Total,
+       CASE
+	       WHEN SUM(dp.Cantidad*dp.PrecioUnitario) >= 5000 THEN 'Grande'
+	       WHEN SUM(dp.Cantidad*dp.PrecioUnitario) >=500 THEN 'Mediano'
+	       ELSE 'Pequeño'
+	   END AS Etiqueta
+FROM DetallePedido dp
+INNER JOIN Pedido p ON dp.IdPedido = p.IdPedido
+WHERE p.Estado <> 'Cancelado'
+GROUP BY dp.IdPedido)
+SELECT Etiqueta, COUNT(*) AS PedidosTamaño
+FROM PedidosPorTamaño 
+GROUP BY Etiqueta
+ORDER BY PedidosTamaño DESC;
+
+--¿cuánto se vendió por mes?
+SELECT 
+     YEAR(pe.FechaPedido) AS Anio,
+	 MONTH(pe.FechaPedido) AS Mes,
+	 SUM(dp.Cantidad*dp.PrecioUnitario) AS TotalVendido,
+	 COUNT(DISTINCT pe.IdPedido) AS CantidadPedido
+	
+FROM Pedido pe
+INNER JOIN DetallePedido dp ON pe.IdPedido = dp.IdPedido
+WHERE pe.Estado <> 'Cancelado'
+GROUP BY YEAR(pe.FechaPedido) , MONTH(pe.FechaPedido)
+ORDER BY YEAR(pe.FechaPedido), MONTH(pe.FechaPedido);
